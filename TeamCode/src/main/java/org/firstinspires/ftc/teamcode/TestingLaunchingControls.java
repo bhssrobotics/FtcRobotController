@@ -98,26 +98,7 @@ public class TestingLaunchingControls extends OpMode
 
         robot.driveTrain.drive(forward, strafe, turn);
         //press the button to start the launcher code
-        if (gamepad2.right_bumper) //if i press the right bumper
-        {
-            telemetry.addData("current state: ", robot.launcher.getState());
-            if(robot.launcher.readyToLaunch())
-            {
-                //set to full power
-                robot.launcher.warmingUp();
-                delayTime = runtime.seconds() + PAUSE_TIME;
-            }
-        }
-        else if (gamepad2.left_bumper) //if i press the left bumper
-        {
-            //turn off the launching motor
-            robot.launcher.notLaunching();
-        }
 
-        if(robot.launcher.isWarmingUp() && runtime.seconds() >= delayTime)
-        {
-            robot.launcher.launching();
-        }
 
 
 

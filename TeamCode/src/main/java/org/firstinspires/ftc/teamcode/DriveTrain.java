@@ -109,10 +109,10 @@ public class DriveTrain
 
         if (direction.equals("FORWARD"))
         {
-            lbDirection = 1;
-            rbDirection = 1;
-            lfDirection = 1;
-            rfDirection = 1; //-1
+            lbDirection = -1;
+            rbDirection = -1;
+            lfDirection = -1;
+            rfDirection = - 1; //-1
         }
         else if (direction.equals("REVERSE"))
         {
