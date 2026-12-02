@@ -111,13 +111,26 @@ public class SteeringControls extends OpMode
 
     public void launch()
     {
-
-
+        if(gamepad2.left_trigger_pressed)
+        {
+            robot.launcher.turnOnFlyWheel();
+        }
+        else if (gamepad2.left_bumper)
+        {
+           robot.launcher.turnOffFlyWheel();
+        }
     } //end of launch
 
     public void intake()
     {
-
+        if(gamepad2.aWasPressed())
+        {
+            robot.launcher.turnOnIntake();
+        }
+        else if (gamepad2.bWasPressed())
+        {
+            robot.launcher.turnOffIntake();
+        }
 
     } //end of intake
 

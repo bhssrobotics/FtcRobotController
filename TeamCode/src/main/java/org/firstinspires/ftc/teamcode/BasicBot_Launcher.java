@@ -19,8 +19,10 @@ public class BasicBot_Launcher {
     private DcMotor flywheel = null;
     private DcMotorEx shooterIntake = null;
     private int state = 0; //0 - not launching; 1 - fly wheel is warming up; 2 - launching; 3 - turn off agitator and intake
-
-
+    private final double SPEED_INTAKE = 1;
+    private final double SPEED_FLYWHEEL = 1;
+    private double currSpeedIntake = 0;
+    private double currSpeedFlyWheel = 0;
     public BasicBot_Launcher(HardwareMap hwMap) {
 
         flywheel = hwMap.get(DcMotor.class, "flywheel");
@@ -33,6 +35,37 @@ public class BasicBot_Launcher {
         shooterIntake.setDirection(DcMotor.Direction.REVERSE);
         shooterIntake.setPower(0);
         shooterIntake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+    }
+
+    public void turnOnFlyWheel() {
+        if (currSpeedIntake != 0) {
+            currSpeedFlyWheel = 0;
+            currSpeedFlyWheel = SPEED_FLYWHEEL;
+        }
+        setFlywheelSpeed(currSpeedFlyWheel);
+    }
+
+    public void turnOffFlyWheel() {
+        if (currSpeedFlyWheel != 0) {
+            currSpeedFlyWheel = 0;
+        }
+
+    }
+
+    public void turnOnIntake() {
+        if (currSpeedFlyWheel != 0) {
+            currSpeedIntake = 0;
+        } else {
+            currSpeedIntake = SPEED_INTAKE;
+        }
+        setShooterIntakeSpeed(currSpeedIntake);
+    }
+
+    public void turnOffIntake() {
+        if (currSpeedIntake != 0) {
+            currSpeedIntake = 0;
+        }
 
     }
 
