@@ -39,35 +39,23 @@ public class BasicBot_Launcher {
     }
 
     public void turnOnFlyWheel() {
-       // if (currSpeedIntake != 0) {
-        //    currSpeedFlyWheel = 0;
-       // } else {
-            currSpeedFlyWheel = SPEED_FLYWHEEL;
-       // }
+        currSpeedFlyWheel = SPEED_FLYWHEEL;
         setFlywheelSpeed(currSpeedFlyWheel);
     }
 
     public void turnOffFlyWheel() {
-       // if (currSpeedFlyWheel != 0) {
-            currSpeedFlyWheel = 0;
-       // }
+        currSpeedFlyWheel = 0;
         setFlywheelSpeed(currSpeedFlyWheel);
 
     }
 
     public void turnOnIntake() {
-       // if (currSpeedFlyWheel != 0) {
-       //     currSpeedIntake = 0;
-       // } else {
-            currSpeedIntake = SPEED_INTAKE;
-       // }
+        currSpeedIntake = SPEED_INTAKE;
         setShooterIntakeSpeed(currSpeedIntake);
     }
 
     public void turnOffIntake() {
-       // if (currSpeedIntake != 0) {
-            currSpeedIntake = 0;
-       // }
+        currSpeedIntake = 0;
         setShooterIntakeSpeed(currSpeedIntake);
     }
 
