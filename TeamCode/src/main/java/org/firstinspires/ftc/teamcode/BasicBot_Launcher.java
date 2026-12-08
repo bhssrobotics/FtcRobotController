@@ -20,7 +20,7 @@ public class BasicBot_Launcher {
     private DcMotorEx shooterIntake = null;
     private int state = 0; //0 - not launching; 1 - fly wheel is warming up; 2 - launching; 3 - turn off agitator and intake
     private final double SPEED_INTAKE = 1;
-    private final double SPEED_FLYWHEEL = 1;
+    private final double SPEED_FLYWHEEL = 0.5;
     private double currSpeedIntake = 0;
     private double currSpeedFlyWheel = 0;
     public BasicBot_Launcher(HardwareMap hwMap) {
@@ -28,7 +28,7 @@ public class BasicBot_Launcher {
         flywheel = hwMap.get(DcMotor.class, "flywheel");
         shooterIntake = hwMap.get(DcMotorEx.class, "shooterIntake");
 
-        flywheel.setDirection(DcMotor.Direction.FORWARD);
+        flywheel.setDirection(DcMotor.Direction.REVERSE);
         flywheel.setPower(0);
         flywheel.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
@@ -39,34 +39,36 @@ public class BasicBot_Launcher {
     }
 
     public void turnOnFlyWheel() {
-        if (currSpeedIntake != 0) {
-            currSpeedFlyWheel = 0;
+       // if (currSpeedIntake != 0) {
+        //    currSpeedFlyWheel = 0;
+       // } else {
             currSpeedFlyWheel = SPEED_FLYWHEEL;
-        }
+       // }
         setFlywheelSpeed(currSpeedFlyWheel);
     }
 
     public void turnOffFlyWheel() {
-        if (currSpeedFlyWheel != 0) {
+       // if (currSpeedFlyWheel != 0) {
             currSpeedFlyWheel = 0;
-        }
+       // }
+        setFlywheelSpeed(currSpeedFlyWheel);
 
     }
 
     public void turnOnIntake() {
-        if (currSpeedFlyWheel != 0) {
-            currSpeedIntake = 0;
-        } else {
+       // if (currSpeedFlyWheel != 0) {
+       //     currSpeedIntake = 0;
+       // } else {
             currSpeedIntake = SPEED_INTAKE;
-        }
+       // }
         setShooterIntakeSpeed(currSpeedIntake);
     }
 
     public void turnOffIntake() {
-        if (currSpeedIntake != 0) {
+       // if (currSpeedIntake != 0) {
             currSpeedIntake = 0;
-        }
-
+       // }
+        setShooterIntakeSpeed(currSpeedIntake);
     }
 
 
